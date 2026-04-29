@@ -1,0 +1,403 @@
+/* ============================================
+   CSS VARIJABLE & RESET
+   ============================================ */
+:root {
+  --cream: #f5f0e8;
+  --paper: #faf7f2;
+  --ink: #1a1612;
+  --ink-light: #6b6055;
+  --accent: #c0392b;
+  --accent-soft: #e8d5d3;
+  --done-color: #7aad7a;
+  --border: #ddd8ce;
+  --shadow: 0 4px 24px rgba(26, 22, 18, .08);
+  --radius: 4px;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--cream);
+  background-image:
+    repeating-linear-gradient(0deg,
+      transparent,
+      transparent 39px,
+      var(--border) 39px,
+      var(--border) 40px);
+  font-family: var(--font-body);
+  color: var(--ink);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 16px 80px;
+}
+
+.noise {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  opacity: .028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ============================================
+   KONTEJNER
+   ============================================ */
+.container {
+  width: 100%;
+  max-width: 540px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+  padding: 40px 40px 32px;
+  position: relative;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  left: 72px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(192, 57, 43, .18);
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.header {
+  margin-bottom: 24px;
+  padding-left: 20px;
+}
+
+.header__label {
+  font-size: .72rem;
+  font-weight: 400;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-bottom: 6px;
+}
+
+.header__title {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.header__stats {
+  margin-top: 8px;
+  font-size: .82rem;
+  color: var(--ink-light);
+  font-weight: 300;
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+.progress-track {
+  height: 3px;
+  background: var(--accent-soft);
+  border-radius: 99px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width .4s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* ============================================
+   INPUT
+   ============================================ */
+.input-wrapper {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-left: 20px;
+}
+
+.task-input {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: .95rem;
+  color: var(--ink);
+  background: white;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.task-input::placeholder {
+  color: #bbb0a4;
+}
+
+.task-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.add-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius);
+  border: none;
+  background: var(--ink);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s, transform .15s;
+  flex-shrink: 0;
+}
+
+.add-btn:hover {
+  background: var(--accent);
+  transform: scale(1.06);
+}
+
+.add-btn:active {
+  transform: scale(.97);
+}
+
+/* ============================================
+   LISTA
+   ============================================ */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px 11px 20px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  transition: background .18s, border-color .18s, box-shadow .18s;
+  animation: slideIn .25s ease both;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.task-item:hover {
+  background: white;
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+.task-check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+  transition: border-color .2s, background .2s;
+}
+
+.task-check:hover {
+  border-color: var(--accent);
+}
+
+.task-check:checked {
+  background: var(--done-color);
+  border-color: var(--done-color);
+}
+
+.task-check:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 6px;
+  height: 10px;
+  border: 2px solid white;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+.task-text {
+  flex: 1;
+  font-size: .92rem;
+  line-height: 1.4;
+  color: var(--ink);
+  word-break: break-word;
+  transition: color .2s, opacity .2s;
+}
+
+.task-item.is-done .task-text {
+  color: var(--ink-light);
+  opacity: .55;
+  text-decoration: line-through;
+  text-decoration-color: var(--ink-light);
+}
+
+.task-delete {
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  color: #ccc4bb;
+  cursor: pointer;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity .2s, color .2s, background .2s;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.task-item:hover .task-delete {
+  opacity: 1;
+}
+
+.task-delete:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.task-item.removing {
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity .25s ease, transform .25s ease;
+  pointer-events: none;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+.empty-state {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 0 20px;
+  color: var(--ink-light);
+}
+
+.empty-state.visible {
+  display: flex;
+}
+
+.empty-state__icon {
+  font-size: 2rem;
+  opacity: .3;
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.empty-state p {
+  font-size: .85rem;
+  font-weight: 300;
+  letter-spacing: .04em;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer-actions {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.clear-btn {
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: .78rem;
+  color: var(--ink-light);
+  cursor: pointer;
+  letter-spacing: .04em;
+  padding: 4px 8px;
+  border-radius: var(--radius);
+  transition: color .2s, background .2s;
+}
+
+.clear-btn:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 560px) {
+  body {
+    padding: 16px 8px 60px;
+  }
+
+  .container {
+    padding: 28px 20px 24px;
+  }
+
+  .container::before {
+    left: 48px;
+  }
+
+  .header {
+    padding-left: 8px;
+  }
+
+  .header__title {
+    font-size: 2.2rem;
+  }
+
+  .input-wrapper,
+  .task-item {
+    padding-left: 8px;
+  }
+}
